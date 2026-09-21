@@ -9,6 +9,7 @@ resource "aws_lambda_function" "function" {
   handler                        = var.handler
   kms_key_arn                    = var.kms_key_arn
   layers                         = var.layers
+  architectures                  = var.architectures
   memory_size                    = var.memory_size
   publish                        = var.publish
   reserved_concurrent_executions = var.reserved_concurrent_executions
@@ -16,8 +17,7 @@ resource "aws_lambda_function" "function" {
   source_code_hash               = filebase64sha256(var.filename)
   timeout                        = var.timeout
 
-  # AWS provider 4.67.0 only accepts Python runtimes through 3.10, all deprecated.
-  # Keep the existing default until a provider upgrade allows a supported runtime.
+  # Preserve the legacy runtime default for existing callers that omit it.
   # tflint-ignore: aws_lambda_function_deprecated_runtime
   runtime = var.runtime
 
