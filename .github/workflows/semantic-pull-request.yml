@@ -1,0 +1,13 @@
+name: Pull Request - Semantic Lint
+
+on:
+  pull_request:
+    types: [opened, reopened, edited, synchronize]
+
+permissions: {}
+
+jobs:
+  title:
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/semantic-pull-request.yml@8a59f38999bcf4993b2edcaa43522d5d3d39078f # 7.0.2
+    permissions:
+      contents: read

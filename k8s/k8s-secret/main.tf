@@ -1,3 +1,5 @@
+# Each module declares its own tag metadata.
+# jscpd:ignore-start
 locals {
   interpolated_tags = merge({
     # NOTE: label names must comply with DNS rfc1123
@@ -9,6 +11,7 @@ locals {
     var.tags
   )
 }
+# jscpd:ignore-end
 
 resource "time_static" "last_update" {
 }

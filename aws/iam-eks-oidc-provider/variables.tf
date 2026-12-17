@@ -18,7 +18,6 @@ variable "tags" {
   }
 }
 
-# bellow are specific modules variables
 variable "thumbprint_list" {
   description = "List of thumbprints to be added to the oidc provider"
   type        = list(string)

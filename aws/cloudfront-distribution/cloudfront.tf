@@ -5,7 +5,7 @@ resource "aws_cloudfront_origin_access_identity" "main" {
 #trivy:ignore:AVD-AWS-0010 up to the user
 #trivy:ignore:AVD-AWS-0012 up to the user
 resource "aws_cloudfront_distribution" "main" {
-  #checkov:skip=CKV_AWS_86:invalid - access loging must be left to the end user choice
+  #checkov:skip=CKV_AWS_86:invalid - access logging must be left to the end user choice
   #checkov:skip=CKV_AWS_34:invalid - we prefer to redirect to https for user experience
   #checkov:skip=CKV_AWS_174:invalid - this is up to the end user of the module
   #checkov:skip=CKV_AWS_310:invalid - origin failover must be left to the end user choice
@@ -135,6 +135,8 @@ resource "aws_cloudfront_distribution" "main" {
         }
       }
 
+      # CloudFront requires separate Lambda associations for default and ordered behaviors.
+      # jscpd:ignore-start
       dynamic "lambda_function_association" {
         for_each = try(ordered_cache_behavior.value.lambda_function_association, [])
         content {
@@ -143,6 +145,7 @@ resource "aws_cloudfront_distribution" "main" {
           lambda_arn   = try(lambda_function_association.value.lambda_arn, null)
         }
       }
+      # jscpd:ignore-end
 
     }
   }

@@ -1,24 +1,23 @@
 variable "name" {
-  description = "Name applied to this instance"
+  description = "Name for this user"
   type        = string
   default     = ""
 }
 
 variable "customer" {
-  description = "Customer applied to this instance"
+  description = "Customer for this user"
   type        = string
   default     = ""
 }
 
 variable "tags" {
-  description = "Tags applied to this instance"
+  description = "Tags for this user"
   type        = map(string)
   default = {
     "ManagedBy" = "terraform"
   }
 }
 
-# bellow are specific modules variables
 variable "cloud_project_id" {
   description = "OVH service name"
   type        = string

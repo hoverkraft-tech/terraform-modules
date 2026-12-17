@@ -3,6 +3,8 @@
 
 terraform {
   required_version = "~> 1.3"
+  # Each standalone module must declare its provider requirements.
+  # jscpd:ignore-start
   required_providers {
     local = {
       source  = "hashicorp/local"
@@ -17,6 +19,7 @@ terraform {
       version = "~> 2.16.1"
     }
   }
+  # jscpd:ignore-end
 }
 
 provider "kubernetes" {

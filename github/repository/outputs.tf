@@ -4,12 +4,12 @@ output "repository_node_id" {
 }
 
 output "repository_ssh_clone_url" {
-  description = "URL that can be provided to git clone to clone the repository via SSH."
+  description = "URL for cloning the repository via SSH."
   value       = github_repository.repository.ssh_clone_url
 }
 
 output "repository_http_clone_url" {
-  description = "URL that can be provided to git clone to clone the repository via HTTPS."
+  description = "URL for cloning the repository via HTTPS."
   value       = github_repository.repository.http_clone_url
 }
 
@@ -19,7 +19,7 @@ output "repository_html_url" {
 }
 
 output "repository_git_clone_url" {
-  description = "URL that can be provided to git clone to clone the repository anonymously via the git protocol."
+  description = "URL for cloning the repository anonymously via the Git protocol."
   value       = github_repository.repository.git_clone_url
 }
 

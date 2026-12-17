@@ -18,7 +18,6 @@ variable "tags" {
   }
 }
 
-# bellow are specific modules variables
 
 variable "public_key" {
   description = "Public key content"

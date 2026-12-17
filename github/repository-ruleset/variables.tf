@@ -1,5 +1,5 @@
 variable "name" {
-  description = "The name of the branch protection rule"
+  description = "The name of the repository ruleset"
   type        = string
 }
 
@@ -17,7 +17,7 @@ variable "tags" {
 
 # module specific variables
 variable "repository_id" {
-  description = "Name or id of the GitHub repository to protect"
+  description = "Name or ID of the GitHub repository to protect"
   type        = string
 }
 

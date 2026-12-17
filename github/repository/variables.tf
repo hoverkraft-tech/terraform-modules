@@ -1,5 +1,5 @@
 variable "name" {
-  description = "The name of the github repository to be created"
+  description = "The name of the GitHub repository to be created"
   type        = string
 }
 
