@@ -16,7 +16,6 @@ variable "tags" {
   default     = {}
 }
 
-# bellow are specific modules variables
 variable "cloud_project_id" {
   description = "Cloud project ID for this cluster"
   type        = string

@@ -3,10 +3,17 @@
 Create an OVH managed Kubernetes cluster
 
 <!-- BEGIN_TF_DOCS -->
+
+<!-- jscpd:ignore-start -->
+
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable MD060 -->
+<!-- textlint-disable terminology -->
+
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.3 |
 | <a name="requirement_openstack"></a> [openstack](#requirement\_openstack) | ~> 1.49.0 |
 | <a name="requirement_ovh"></a> [ovh](#requirement\_ovh) | ~> 0.24.0 |
@@ -15,7 +22,7 @@ Create an OVH managed Kubernetes cluster
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_ovh"></a> [ovh](#provider\_ovh) | ~> 0.24.0 |
 | <a name="provider_time"></a> [time](#provider\_time) | ~> 0.9.1 |
 
@@ -26,14 +33,14 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [ovh_cloud_project_kube.k8s](https://registry.terraform.io/providers/ovh/ovh/latest/docs/resources/cloud_project_kube) | resource |
 | [time_static.last_update](https://registry.terraform.io/providers/hashicorp/time/latest/docs/resources/static) | resource |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_cloud_project_id"></a> [cloud\_project\_id](#input\_cloud\_project\_id) | Cloud project ID for this cluster | `string` | n/a | yes |
 | <a name="input_customer"></a> [customer](#input\_customer) | Customer for the current deployment | `string` | `""` | no |
 | <a name="input_default_vrack_gateway"></a> [default\_vrack\_gateway](#input\_default\_vrack\_gateway) | Default vrack gateway for nodes egress | `string` | `""` | no |
@@ -48,7 +55,15 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_id"></a> [id](#output\_id) | n/a |
 | <a name="output_kubeconfig"></a> [kubeconfig](#output\_kubeconfig) | n/a |
+
+<!-- textlint-enable terminology -->
+<!-- markdownlint-enable MD060 -->
+
+<!-- prettier-ignore-end -->
+
+<!-- jscpd:ignore-end -->
+
 <!-- END_TF_DOCS -->

@@ -1,0 +1,37 @@
+---
+name: Main - Continuous Integration
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: $/.github/workflows/__shared-ci.yml
+    permissions:
+      contents: read
+      id-token: write
+      actions: read
+      packages: read
+      pull-requests: write
+      security-events: write
+      statuses: write
+      code-quality: write
+
+  docs:
+    needs: ci
+    # TODO: Use a release containing https://github.com/hoverkraft-tech/ci-github-iac/pull/47.
+    uses: hoverkraft-tech/ci-github-iac/.github/workflows/terraform-docs.yml@be4cd15ef3fc17fa47ff63bbd9486b4a9f155565 # PR #47 (unreleased)
+    permissions:
+      contents: read
+    with:
+      github-app-client-id: ${{ vars.CI_BOT_APP_CLIENT_ID }}
+    secrets:
+      github-app-key: ${{ secrets.CI_BOT_APP_PRIVATE_KEY }}

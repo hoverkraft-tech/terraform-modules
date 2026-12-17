@@ -18,7 +18,6 @@ variable "tags" {
   }
 }
 
-# bellow are specific modules variables
 
 variable "policy" {
   description = "IAM policy document content"

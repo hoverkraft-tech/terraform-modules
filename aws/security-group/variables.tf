@@ -18,10 +18,9 @@ variable "tags" {
   }
 }
 
-# bellow are specific modules variables
 variable "vpc_id" {
   type        = string
-  description = "AWS vpc id"
+  description = "AWS VPC ID"
 }
 
 variable "sg_rules" {

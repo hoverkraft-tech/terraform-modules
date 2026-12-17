@@ -1,3 +1,5 @@
+# Independent modules declare the same name, customer and tags inputs.
+# jscpd:ignore-start
 variable "name" {
   description = "Name of the bucket"
   type        = string
@@ -14,6 +16,7 @@ variable "tags" {
   type        = map(any)
   default     = {}
 }
+# jscpd:ignore-end
 
 # module specific variables
 

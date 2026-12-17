@@ -16,7 +16,6 @@ variable "tags" {
   default     = {}
 }
 
-# bellow are specific modules variables
 variable "assume_role_policy" {
   type        = string
   description = "The policy that grants an entity permission to assume the role."

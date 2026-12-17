@@ -1,0 +1,32 @@
+---
+name: Internal - CI checks
+
+on:
+  workflow_call:
+    outputs:
+      job-results:
+        description: Every check result, supplied automatically by GitHub.
+        value: ${{ toJSON(jobs) }}
+
+permissions: {}
+
+jobs:
+  lint:
+    name: Repository quality
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/linter.yml@8a59f38999bcf4993b2edcaa43522d5d3d39078f # 7.0.2
+    permissions:
+      actions: read
+      contents: read
+      packages: read
+      security-events: write
+      statuses: write
+    with:
+      # GitHub's default setup already scans this repository's Actions.
+      codeql-languages: ""
+
+  terraform:
+    name: Terraform modules
+    # TODO: Use a release containing https://github.com/hoverkraft-tech/ci-github-iac/pull/47.
+    uses: hoverkraft-tech/ci-github-iac/.github/workflows/terraform-ci.yml@be4cd15ef3fc17fa47ff63bbd9486b4a9f155565 # PR #47 (unreleased)
+    permissions:
+      contents: read

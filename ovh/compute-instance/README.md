@@ -1,11 +1,19 @@
-# OVH mysql DBaaS
+# OVH compute instance
 
-Create a OVH public cloud instance instance (through openstack api).
+Create an OVH public cloud instance through the OpenStack API.
+
 <!-- BEGIN_TF_DOCS -->
+
+<!-- jscpd:ignore-start -->
+
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable MD060 -->
+<!-- textlint-disable terminology -->
+
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.3 |
 | <a name="requirement_openstack"></a> [openstack](#requirement\_openstack) | ~> 1.49.0 |
 | <a name="requirement_time"></a> [time](#requirement\_time) | ~> 0.9.1 |
@@ -13,7 +21,7 @@ Create a OVH public cloud instance instance (through openstack api).
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_openstack"></a> [openstack](#provider\_openstack) | ~> 1.49.0 |
 | <a name="provider_time"></a> [time](#provider\_time) | ~> 0.9.1 |
 
@@ -24,14 +32,14 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [openstack_compute_instance_v2.instance](https://registry.terraform.io/providers/terraform-provider-openstack/openstack/latest/docs/resources/compute_instance_v2) | resource |
 | [time_static.last_update](https://registry.terraform.io/providers/hashicorp/time/latest/docs/resources/static) | resource |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_availability_zone"></a> [availability\_zone](#input\_availability\_zone) | Availability zone to use for the instance | `string` | `"nova"` | no |
 | <a name="input_availability_zone_hints"></a> [availability\_zone\_hints](#input\_availability\_zone\_hints) | Availability zone hints to use for the instance | `string` | `null` | no |
 | <a name="input_block_devices"></a> [block\_devices](#input\_block\_devices) | Block devices to use for the instance | `list(any)` | `[]` | no |
@@ -53,7 +61,15 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_access_ip_v4"></a> [access\_ip\_v4](#output\_access\_ip\_v4) | The IPv4 access address of the instance |
 | <a name="output_name"></a> [name](#output\_name) | The name of the compute instance |
+
+<!-- textlint-enable terminology -->
+<!-- markdownlint-enable MD060 -->
+
+<!-- prettier-ignore-end -->
+
+<!-- jscpd:ignore-end -->
+
 <!-- END_TF_DOCS -->

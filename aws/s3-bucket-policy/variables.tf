@@ -1,3 +1,5 @@
+# Independent modules declare the same name, customer and tags inputs.
+# jscpd:ignore-start
 # tflint-ignore: terraform_unused_declarations
 variable "name" {
   description = "Name to be used on all the resources as identifier"
@@ -12,16 +14,16 @@ variable "customer" {
 }
 
 # tflint-ignore: terraform_unused_declarations
-# tflint-ignore: terraform_unused_declarations
 variable "tags" {
   description = "Default tags to add to resources"
   type        = map(any)
   default     = {}
 }
+# jscpd:ignore-end
 
 # module specific variables
 variable "bucket_id" {
-  description = "ID of the bucket to apply the lifecycle configuration"
+  description = "ID of the bucket for the policy"
   type        = string
 }
 
@@ -40,6 +42,6 @@ variable "bucket_id" {
 #   ]
 # }
 variable "bucket_policy" {
-  description = "policy (json) to apply to the bucket"
+  description = "policy (JSON) to apply to the bucket"
   type        = string
 }

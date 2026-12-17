@@ -17,7 +17,6 @@ variable "tags" {
   }
 }
 
-# bellow are specific modules variables
 variable "cloud_project_id" {
   description = "OVH service name"
   type        = string

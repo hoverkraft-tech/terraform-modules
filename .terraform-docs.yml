@@ -1,0 +1,22 @@
+# Keep terraform-docs' table layout and exact provider, input and output names.
+formatter: markdown table
+output:
+  template: |-
+    <!-- BEGIN_TF_DOCS -->
+
+    <!-- jscpd:ignore-start -->
+
+    <!-- prettier-ignore-start -->
+    <!-- markdownlint-disable MD060 -->
+    <!-- textlint-disable terminology -->
+
+    {{ .Content }}
+
+    <!-- textlint-enable terminology -->
+    <!-- markdownlint-enable MD060 -->
+
+    <!-- prettier-ignore-end -->
+
+    <!-- jscpd:ignore-end -->
+
+    <!-- END_TF_DOCS -->

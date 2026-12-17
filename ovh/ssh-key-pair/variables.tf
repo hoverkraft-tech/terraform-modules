@@ -16,14 +16,13 @@ variable "tags" {
   default     = {}
 }
 
-# bellow are specific modules variables
 variable "public_key" {
   description = "Public key content"
   type        = string
 }
 
 variable "ovh_use_old_ssh_keys" {
-  description = "Use old ssh keys behavior (true) or new one (false). Previous behabvior was not linked to openstack ssh-keys. New one does."
+  description = "Set to true to use legacy keys without linking them to OpenStack SSH keys."
   type        = bool
   default     = true # let true be the default for compatibility with previous code
 }

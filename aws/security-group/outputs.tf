@@ -10,5 +10,5 @@ output "name" {
 
 output "id" {
   value       = aws_security_group.sg.id
-  description = "AWS security group id"
+  description = "AWS security group ID"
 }
