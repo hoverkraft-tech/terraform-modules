@@ -1,7 +1,5 @@
 #trivy:ignore:AVD-AWS-0066 xray tracing is up to the user
 resource "aws_lambda_function" "function" {
-  #checkov:skip=CKV_AWS_363:invalid - runtime is a variable provided by the user
-
   code_signing_config_arn        = var.code_signing_config_arn
   description                    = var.lambda_description
   filename                       = var.filename
@@ -18,7 +16,7 @@ resource "aws_lambda_function" "function" {
   timeout                        = var.timeout
 
   dynamic "vpc_config" {
-    for_each = try(length(var.vpc_config, 0), [])
+    for_each = var.vpc_config[*]
     content {
       security_group_ids = vpc_config.value.security_group_ids
       subnet_ids         = vpc_config.value.subnet_ids
@@ -34,7 +32,7 @@ resource "aws_lambda_function" "function" {
   }
 
   dynamic "dead_letter_config" {
-    for_each = try(lenght(var.dead_letter_config, 0), [])
+    for_each = var.dead_letter_config[*]
     content {
       target_arn = dead_letter_config.value.target_arn
     }
