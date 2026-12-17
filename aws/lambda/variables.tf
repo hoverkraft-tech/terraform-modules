@@ -44,7 +44,7 @@ variable "handler" {
 variable "runtime" {
   description = "The runtime environment for the Lambda function"
   type        = string
-  default     = "python3.8"
+  default     = "python3.13"
 }
 
 variable "memory_size" {
@@ -78,7 +78,7 @@ variable "layers" {
 }
 
 variable "vpc_config" {
-  description = "List of VPC configuration blocks"
+  description = "VPC configuration for the function"
   type = object({
     security_group_ids = list(string)
     subnet_ids         = list(string)
@@ -105,7 +105,7 @@ variable "kms_key_arn" {
 }
 
 variable "dead_letter_config" {
-  description = "List of dead letter configuration blocks"
+  description = "Dead letter configuration for the function"
   type = object({
     target_arn = string
   })

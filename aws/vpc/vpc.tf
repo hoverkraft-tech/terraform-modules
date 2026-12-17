@@ -14,7 +14,7 @@ resource "aws_vpc" "vpc" {
 }
 
 resource "aws_vpc_dhcp_options" "dhcp_opts" {
-  domain_name         = "${data.aws_region.current.name}.compute.internal"
+  domain_name         = "${data.aws_region.current.region}.compute.internal"
   domain_name_servers = ["AmazonProvidedDNS"]
   tags = merge(
     local.interpolated_tags,

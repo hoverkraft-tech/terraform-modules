@@ -151,19 +151,23 @@ variable "scaling_configuration" {
   }
 }
 
-# remember it's only valid when engine mode is set to "provisioned"
 variable "serverlessv2_scaling_configuration" {
-  type    = any
+  description = "Aurora Serverless v2 capacity range for the provisioned engine mode."
+  type = object({
+    min_capacity = number
+    max_capacity = number
+  })
   default = null
+
   validation {
-    condition = var.serverlessv2_scaling_configuration == null || (
-      contains(keys(var.serverlessv2_scaling_configuration), "min_capacity") &&
-      contains(keys(var.serverlessv2_scaling_configuration), "max_capacity") &&
-      var.serverlessv2_scaling_configuration.min_capacity <= var.serverlessv2_scaling_configuration.max_capacity
+    condition = var.serverlessv2_scaling_configuration == null ? true : try(
+      var.serverlessv2_scaling_configuration.min_capacity <= var.serverlessv2_scaling_configuration.max_capacity,
+      false
     )
-    error_message = "The serverlessv2_scaling_configuration must be a map with the keys: min_capacity and max_capacity, where min_capacity is less than or equal to max_capacity."
+    error_message = "Set both capacities with min_capacity less than or equal to max_capacity."
   }
 }
+
 variable "db_parameter_group_family" {
   description = "The family of the DB parameter group"
   type        = string

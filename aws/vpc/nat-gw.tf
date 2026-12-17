@@ -1,8 +1,8 @@
 // eips for nat gateways
 resource "aws_eip" "nat_gw_eips" {
   #checkov:skip=CKV2_AWS_19:invalid - ip will be attached to nat gw
-  count = length(var.availability_zones)
-  vpc   = true
+  count  = length(var.availability_zones)
+  domain = "vpc"
   tags = merge(
     local.interpolated_tags,
     { Name = "${var.name}-${var.availability_zones[count.index]}-nat-gw" },
