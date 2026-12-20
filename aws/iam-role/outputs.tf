@@ -1,6 +1,6 @@
 output "arn" {
   value       = aws_iam_role.role.arn
-  description = "AWS IAM role arn"
+  description = "AWS IAM role ARN"
 }
 
 output "name" {

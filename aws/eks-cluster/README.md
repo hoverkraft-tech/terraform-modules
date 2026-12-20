@@ -3,10 +3,17 @@
 Create an EKS cluster in AWS
 
 <!-- BEGIN_TF_DOCS -->
+
+<!-- jscpd:ignore-start -->
+
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable MD060 -->
+<!-- textlint-disable terminology -->
+
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.3 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 4.67.0, < 5.0.0 |
 | <a name="requirement_time"></a> [time](#requirement\_time) | ~> 0.9.1 |
@@ -15,7 +22,7 @@ Create an EKS cluster in AWS
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_aws"></a> [aws](#provider\_aws) | >= 4.67.0, < 5.0.0 |
 | <a name="provider_time"></a> [time](#provider\_time) | ~> 0.9.1 |
 | <a name="provider_tls"></a> [tls](#provider\_tls) | ~> 4.1.0 |
@@ -27,7 +34,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [aws_eks_cluster.cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eks_cluster) | resource |
 | [time_static.last_update](https://registry.terraform.io/providers/hashicorp/time/latest/docs/resources/static) | resource |
 | [tls_certificate.certificate](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/data-sources/certificate) | data source |
@@ -35,7 +42,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_customer"></a> [customer](#input\_customer) | Customer for the current deployment | `string` | `""` | no |
 | <a name="input_endpoint_private_access"></a> [endpoint\_private\_access](#input\_endpoint\_private\_access) | Indicates whether or not the Amazon EKS private API server endpoint is enabled | `bool` | `false` | no |
 | <a name="input_endpoint_public_access"></a> [endpoint\_public\_access](#input\_endpoint\_public\_access) | Indicates whether or not the Amazon EKS public API server endpoint is enabled | `bool` | `true` | no |
@@ -52,7 +59,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_arn"></a> [arn](#output\_arn) | The ARN of the EKS cluster |
 | <a name="output_certificate_authority"></a> [certificate\_authority](#output\_certificate\_authority) | The certificate authority data for the cluster |
 | <a name="output_endpoint"></a> [endpoint](#output\_endpoint) | The endpoint of the created API Gateway API |
@@ -62,4 +69,12 @@ No modules.
 | <a name="output_oidc_issuer_url"></a> [oidc\_issuer\_url](#output\_oidc\_issuer\_url) | The OIDC issuer URL of the EKS cluster |
 | <a name="output_security_group_id"></a> [security\_group\_id](#output\_security\_group\_id) | The security group ID of the EKS cluster |
 | <a name="output_sha1_fingerprint"></a> [sha1\_fingerprint](#output\_sha1\_fingerprint) | The SHA1 fingerprint of the EKS cluster |
+
+<!-- textlint-enable terminology -->
+<!-- markdownlint-enable MD060 -->
+
+<!-- prettier-ignore-end -->
+
+<!-- jscpd:ignore-end -->
+
 <!-- END_TF_DOCS -->

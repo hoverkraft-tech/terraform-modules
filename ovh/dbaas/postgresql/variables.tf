@@ -1,3 +1,5 @@
+# Independent modules declare the same name, customer and tags inputs.
+# jscpd:ignore-start
 variable "name" {
   description = "Name to be used on all the resources as identifier"
   type        = string
@@ -14,10 +16,10 @@ variable "tags" {
   type        = map(any)
   default     = {}
 }
+# jscpd:ignore-end
 
-# bellow are specific modules variables
 variable "cloud_project_id" {
-  description = "The OVH public cloud project id"
+  description = "The OVH public cloud project ID"
   type        = string
 }
 

@@ -16,15 +16,14 @@ variable "tags" {
   default     = {}
 }
 
-# bellow are specific modules variables
 variable "project_id" {
   type        = string
-  description = "The id of pci project"
+  description = "The ID of pci project"
 }
 
 variable "vlan_id" {
   type        = number
-  description = "The id of the vlan assigned to the vrack"
+  description = "The ID of the VLAN assigned to the vrack"
 }
 
 variable "regions" {

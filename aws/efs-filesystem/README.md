@@ -1,11 +1,19 @@
 # AWS EFS Filesystem
 
 This module creates an EFS Filesystem and optionally a mount target in each of the specified subnets.
+
 <!-- BEGIN_TF_DOCS -->
+
+<!-- jscpd:ignore-start -->
+
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable MD060 -->
+<!-- textlint-disable terminology -->
+
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.3 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 4.67.0, < 5.0.0 |
 | <a name="requirement_time"></a> [time](#requirement\_time) | ~> 0.9.1 |
@@ -13,7 +21,7 @@ This module creates an EFS Filesystem and optionally a mount target in each of t
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_aws"></a> [aws](#provider\_aws) | >= 4.67.0, < 5.0.0 |
 | <a name="provider_time"></a> [time](#provider\_time) | ~> 0.9.1 |
 
@@ -24,7 +32,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [aws_efs_file_system.fs](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/efs_file_system) | resource |
 | [aws_efs_mount_target.mt](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/efs_mount_target) | resource |
 | [time_static.last_update](https://registry.terraform.io/providers/hashicorp/time/latest/docs/resources/static) | resource |
@@ -32,7 +40,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_availability_zone_name"></a> [availability\_zone\_name](#input\_availability\_zone\_name) | The name of the Availability Zone in which to create the file system. Use the azdata Data Source to list the Availability Zones that are available to your account in a specific AWS Region. | `string` | `null` | no |
 | <a name="input_creation_token"></a> [creation\_token](#input\_creation\_token) | A string of up to 64 ASCII characters that Amazon EFS uses to ensure idempotent creation. This is useful for ensuring a file system is only created once, even if the create call is retried as a result of a timeout or server error. This value is optional and can be omitted. | `string` | `null` | no |
 | <a name="input_customer"></a> [customer](#input\_customer) | Customer for the current deployment | `string` | `""` | no |
@@ -50,11 +58,19 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_arn"></a> [arn](#output\_arn) | n/a |
 | <a name="output_dns_name"></a> [dns\_name](#output\_dns\_name) | n/a |
 | <a name="output_id"></a> [id](#output\_id) | n/a |
 | <a name="output_number_of_mount_targets"></a> [number\_of\_mount\_targets](#output\_number\_of\_mount\_targets) | n/a |
 | <a name="output_owner_id"></a> [owner\_id](#output\_owner\_id) | n/a |
 | <a name="output_size_in_bytes"></a> [size\_in\_bytes](#output\_size\_in\_bytes) | n/a |
+
+<!-- textlint-enable terminology -->
+<!-- markdownlint-enable MD060 -->
+
+<!-- prettier-ignore-end -->
+
+<!-- jscpd:ignore-end -->
+
 <!-- END_TF_DOCS -->

@@ -1,5 +1,5 @@
 locals {
-  # NOTE: ovh resources does not support tags (yet)
+  # OVH does not support tags for this resource yet.
   # tflint-ignore: terraform_unused_declarations
   interpolated_tags = merge({
     "Name"           = var.name,

@@ -1,12 +1,20 @@
-# lambda module
+# AWS Lambda function
 
-A skeleton to start your own modules.
+Deploy a Lambda function from a local package. Set `runtime` explicitly to match
+the runtime used by your package.
 
 <!-- BEGIN_TF_DOCS -->
+
+<!-- jscpd:ignore-start -->
+
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable MD060 -->
+<!-- textlint-disable terminology -->
+
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.3 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 4.67.0, < 5.0.0 |
 | <a name="requirement_time"></a> [time](#requirement\_time) | ~> 0.9.1 |
@@ -14,7 +22,7 @@ A skeleton to start your own modules.
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_aws"></a> [aws](#provider\_aws) | >= 4.67.0, < 5.0.0 |
 | <a name="provider_time"></a> [time](#provider\_time) | ~> 0.9.1 |
 
@@ -25,14 +33,14 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [aws_lambda_function.function](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_function) | resource |
 | [time_static.last_update](https://registry.terraform.io/providers/hashicorp/time/latest/docs/resources/static) | resource |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_code_signing_config_arn"></a> [code\_signing\_config\_arn](#input\_code\_signing\_config\_arn) | The ARN of the code signing configuration | `string` | `null` | no |
 | <a name="input_customer"></a> [customer](#input\_customer) | Customer for the current deployment | `string` | `""` | no |
 | <a name="input_dead_letter_config"></a> [dead\_letter\_config](#input\_dead\_letter\_config) | List of dead letter configuration blocks | <pre>object({<br/>    target_arn = string<br/>  })</pre> | `null` | no |
@@ -56,7 +64,15 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_arn"></a> [arn](#output\_arn) | n/a |
 | <a name="output_qualified_arn"></a> [qualified\_arn](#output\_qualified\_arn) | n/a |
+
+<!-- textlint-enable terminology -->
+<!-- markdownlint-enable MD060 -->
+
+<!-- prettier-ignore-end -->
+
+<!-- jscpd:ignore-end -->
+
 <!-- END_TF_DOCS -->

@@ -16,6 +16,8 @@ variable "tags" {
 }
 
 # module specific variables
+# The template and release modules expose the same Helm chart inputs.
+# jscpd:ignore-start
 variable "kubeconfig_paths" {
   description = "List of kubeconfig paths to use for the current deployment"
   type        = list(string)
@@ -63,6 +65,7 @@ variable "values" {
   type        = list(string)
   default     = []
 }
+# jscpd:ignore-end
 
 variable "atomic" {
   description = "Atomic deployment"

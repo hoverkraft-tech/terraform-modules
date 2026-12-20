@@ -19,25 +19,25 @@ variable "tags" {
 
 variable "application_id" {
   type        = string
-  description = "ID of the application attached to the api key"
+  description = "ID of the application attached to the API key"
   default     = null
 }
 
 variable "description" {
   type        = string
-  description = "Description of the iam api key"
+  description = "Description of the iam API key"
   default     = null
 }
 
 variable "user_id" {
   type        = string
-  description = "ID of the user attached to the api key"
+  description = "ID of the user attached to the API key"
   default     = null
 }
 
 variable "expires_at" {
   type        = string
-  description = "The date and time of the expiration of the iam api key"
+  description = "The date and time of the expiration of the iam API key"
   default     = null
 }
 

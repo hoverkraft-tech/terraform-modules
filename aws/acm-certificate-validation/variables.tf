@@ -12,7 +12,6 @@ variable "customer" {
 }
 
 # tflint-ignore: terraform_unused_declarations
-# tflint-ignore: terraform_unused_declarations
 variable "tags" {
   description = "Default tags to add to resources"
   type        = map(any)
