@@ -18,7 +18,7 @@ repos:
       #   args: [--branch, main]
 
   - repo: https://github.com/antonbabenko/pre-commit-terraform
-    rev: v1.108.0
+    rev: v1.110.0
     hooks:
       # This hook is configured to run only in manual stage to avoid unnecessary provider lock file updates on every commit.
       # Run this hook manually when you need to update the provider lock file across all supported platforms.
