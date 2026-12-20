@@ -13,12 +13,16 @@ resource "aws_lambda_function" "function" {
   publish                        = var.publish
   reserved_concurrent_executions = var.reserved_concurrent_executions
   role                           = var.iam_role_arn
-  runtime                        = var.runtime
   source_code_hash               = filebase64sha256(var.filename)
   timeout                        = var.timeout
 
+  # AWS provider 4.67.0 only accepts Python runtimes through 3.10, all deprecated.
+  # Keep the existing default until a provider upgrade allows a supported runtime.
+  # tflint-ignore: aws_lambda_function_deprecated_runtime
+  runtime = var.runtime
+
   dynamic "vpc_config" {
-    for_each = try(length(var.vpc_config, 0), [])
+    for_each = var.vpc_config[*]
     content {
       security_group_ids = vpc_config.value.security_group_ids
       subnet_ids         = vpc_config.value.subnet_ids
@@ -34,7 +38,7 @@ resource "aws_lambda_function" "function" {
   }
 
   dynamic "dead_letter_config" {
-    for_each = try(lenght(var.dead_letter_config, 0), [])
+    for_each = var.dead_letter_config[*]
     content {
       target_arn = dead_letter_config.value.target_arn
     }

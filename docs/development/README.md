@@ -2,12 +2,17 @@
 
 ## Local setup
 
-Install [asdf](https://asdf-vm.com) and [pre-commit](https://pre-commit.com).
-From a checkout, install the pinned tool versions and the pre-push hook.
+Open the checkout in a [Dev Container](../../.devcontainer/devcontainer.json).
+It runs `make setup` automatically to install the tools from
+[`.tool-versions`](../../.tool-versions), TFLint plugins and the pre-push hook.
+
+For a local checkout, install Git, Make, Docker, [asdf](https://asdf-vm.com),
+Python 3 with pip, cURL, jq and unzip. Add the asdf shims to your `PATH`
+and run the same setup from the repository root.
 
 ```bash
-asdf install
-pre-commit install -t pre-push
+make setup
+make help
 ```
 
 ## Add a module
@@ -33,14 +38,26 @@ Update the [local tool versions](../../.tool-versions) separately.
 
 ## Check the changes
 
-```bash
-terraform fmt -recursive -check
-pre-commit run --all-files
-```
+Run `make ci` before pushing. It runs both checks below without applying fixes.
 
-Review any generated changes before committing. The hooks run terraform-docs,
-TFLint, Checkov and Trivy. For provider changes, test the affected modules
-together in a root configuration to catch incompatible constraints.
+- `make test` checks Terraform formatting and validates every module with the
+  backend disabled. It caches downloaded providers in
+  `~/.terraform.d/plugin-cache` unless you set `TF_PLUGIN_CACHE_DIR`.
+- `make lint` runs Hoverkraft's Super-Linter in Docker. To narrow a local
+  check, pass a path such as `make lint aws/lambda`.
+
+Use `make lint-fix` to apply supported fixes and `make docs` to regenerate
+module references. The documentation hook reports changes as a failure.
+Review the diff and run it again to check that the output is stable.
+
+Run `pre-commit run --all-files` to exercise the full hook suite, including
+TFLint, Checkov and Trivy. The pre-push hook checks files against locally
+configured AWS credentials and fails if it finds no credentials to compare.
+The devcontainer does not mount host credentials. You can run `make ci`
+without an AWS account.
+
+For provider changes, test the affected modules together in a root
+configuration to catch incompatible constraints.
 
 Pull requests run the repository linter and validate each tracked module using
 the [root Terraform pin](../../.tool-versions) with the backend disabled.

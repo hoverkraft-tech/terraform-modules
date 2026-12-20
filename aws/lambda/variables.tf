@@ -78,7 +78,7 @@ variable "layers" {
 }
 
 variable "vpc_config" {
-  description = "List of VPC configuration blocks"
+  description = "Security groups and subnets for the function's VPC connection"
   type = object({
     security_group_ids = list(string)
     subnet_ids         = list(string)
@@ -105,7 +105,7 @@ variable "kms_key_arn" {
 }
 
 variable "dead_letter_config" {
-  description = "List of dead letter configuration blocks"
+  description = "ARN of the queue or topic that receives failed asynchronous events"
   type = object({
     target_arn = string
   })
