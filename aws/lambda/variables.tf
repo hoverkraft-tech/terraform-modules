@@ -42,15 +42,15 @@ variable "handler" {
 }
 
 variable "architectures" {
-  description = "The architectures for the Lambda function"
+  description = "Instruction set for the function. Omit to keep the current architecture."
   type        = list(string)
-  default     = ["x86_64"]
+  default     = null
 }
 
 variable "runtime" {
   description = "The runtime environment for the Lambda function"
   type        = string
-  default     = "python3.8"
+  default     = "python3.13"
 }
 
 variable "memory_size" {

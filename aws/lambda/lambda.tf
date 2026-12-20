@@ -1,7 +1,6 @@
 #trivy:ignore:AVD-AWS-0066 xray tracing is up to the user
 resource "aws_lambda_function" "function" {
-  #checkov:skip=CKV_AWS_363:invalid - runtime is a variable provided by the user
-
+  architectures                  = var.architectures
   code_signing_config_arn        = var.code_signing_config_arn
   description                    = var.lambda_description
   filename                       = var.filename
@@ -9,17 +8,13 @@ resource "aws_lambda_function" "function" {
   handler                        = var.handler
   kms_key_arn                    = var.kms_key_arn
   layers                         = var.layers
-  architectures                  = var.architectures
   memory_size                    = var.memory_size
   publish                        = var.publish
   reserved_concurrent_executions = var.reserved_concurrent_executions
   role                           = var.iam_role_arn
+  runtime                        = var.runtime
   source_code_hash               = filebase64sha256(var.filename)
   timeout                        = var.timeout
-
-  # Preserve the legacy runtime default for existing callers that omit it.
-  # tflint-ignore: aws_lambda_function_deprecated_runtime
-  runtime = var.runtime
 
   dynamic "vpc_config" {
     for_each = var.vpc_config[*]

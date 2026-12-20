@@ -116,6 +116,8 @@ Before using these modules, ensure you have:
 - Cloud provider command-line tools configured (AWS CLI, OVH CLI, etc.)
 - Valid credentials for your cloud provider
 
+For existing AWS deployments, follow the [AWS provider upgrade guide](./aws/README.md) before updating module versions.
+
 ### Basic Usage
 
 Modules can be used like any standard Terraform module. Here's a simple example:
