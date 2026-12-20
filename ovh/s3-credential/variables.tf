@@ -1,30 +1,29 @@
 variable "name" {
-  description = "Name applied to this instance"
+  description = "Name for this S3 credential"
   type        = string
   default     = ""
 }
 
 variable "customer" {
-  description = "Customer applied to this instance"
+  description = "Customer for this S3 credential"
   type        = string
   default     = ""
 }
 
 variable "tags" {
-  description = "Tags applied to this instance"
+  description = "Tags for this S3 credential"
   type        = map(string)
   default = {
     "ManagedBy" = "terraform"
   }
 }
 
-# bellow are specific modules variables
 variable "cloud_project_id" {
   description = "OVH service name"
   type        = string
 }
 
 variable "ovh_user_id" {
-  description = "OVH user id"
+  description = "OVH user ID"
   type        = string
 }

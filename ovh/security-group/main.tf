@@ -1,5 +1,7 @@
+# Each module declares its own tag metadata.
+# jscpd:ignore-start
 locals {
-  # NOTE: ovh resources does not support tags (yet)
+  # OVH does not support tags for this resource yet.
   # tflint-ignore: terraform_unused_declarations
   interpolated_tags = merge({
     "Name"           = var.name,
@@ -10,6 +12,7 @@ locals {
     var.tags
   )
 }
+# jscpd:ignore-end
 
 resource "time_static" "last_update" {
 }

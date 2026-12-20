@@ -1,0 +1,28 @@
+---
+name: Pull request - Continuous Integration
+
+on:
+  merge_group:
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    # Each event must declare the shared workflow and grant its permissions.
+    # jscpd:ignore-start
+    uses: $/.github/workflows/__shared-ci.yml
+    permissions:
+      contents: read
+      id-token: write
+      actions: read
+      packages: read
+      pull-requests: write
+      security-events: write
+      statuses: write
+      code-quality: write
+    # jscpd:ignore-end

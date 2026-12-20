@@ -1,0 +1,36 @@
+---
+name: Main - Continuous Integration
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: $/.github/workflows/__shared-ci.yml
+    permissions:
+      contents: read
+      id-token: write
+      actions: read
+      packages: read
+      pull-requests: write
+      security-events: write
+      statuses: write
+      code-quality: write
+
+  docs:
+    needs: ci
+    uses: hoverkraft-tech/ci-github-iac/.github/workflows/terraform-docs.yml@1d2a3a8c1c413a8a8719c2ba3f136bd065c46e70 # 2.0.0
+    permissions:
+      contents: read
+    with:
+      github-app-client-id: ${{ vars.CI_BOT_APP_CLIENT_ID }}
+    secrets:
+      github-app-key: ${{ secrets.CI_BOT_APP_PRIVATE_KEY }}

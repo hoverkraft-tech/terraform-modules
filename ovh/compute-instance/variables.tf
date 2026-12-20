@@ -15,7 +15,6 @@ variable "tags" {
   default     = {}
 }
 
-# bellow are specific modules variables
 variable "region" {
   description = "Region to use for the instance"
   type        = string

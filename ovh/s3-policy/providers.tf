@@ -3,6 +3,8 @@
 
 terraform {
   required_version = "~> 1.3"
+  # Each standalone module must declare its provider requirements.
+  # jscpd:ignore-start
   required_providers {
     time = {
       source  = "hashicorp/time"
@@ -17,4 +19,5 @@ terraform {
       version = "~> 1.49.0"
     }
   }
+  # jscpd:ignore-end
 }

@@ -66,7 +66,7 @@ variable "default_cache_behavior" {
 }
 
 variable "default_root_object" {
-  description = "The object that you want CloudFront to request from your origin (for example, index.html) when a viewer requests the root URL for your distribution (http://www.example.com) instead of an object in your distribution (http://www.example.com/product-description.html). Specifying a default root object avoids exposing the contents of your distribution."
+  description = "Object to serve when a viewer requests the root URL of the distribution, such as index.html."
   type        = string
   default     = null
 }

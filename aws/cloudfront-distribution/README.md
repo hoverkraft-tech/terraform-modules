@@ -1,11 +1,19 @@
 # aws cloudfront-distribution
 
 Creates a CloudFront distribution.
+
 <!-- BEGIN_TF_DOCS -->
+
+<!-- jscpd:ignore-start -->
+
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable MD060 -->
+<!-- textlint-disable terminology -->
+
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.3 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 4.67.0, < 5.0.0 |
 | <a name="requirement_time"></a> [time](#requirement\_time) | ~> 0.9.1 |
@@ -13,7 +21,7 @@ Creates a CloudFront distribution.
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_aws"></a> [aws](#provider\_aws) | >= 4.67.0, < 5.0.0 |
 | <a name="provider_time"></a> [time](#provider\_time) | ~> 0.9.1 |
 
@@ -24,7 +32,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [aws_cloudfront_distribution.main](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudfront_distribution) | resource |
 | [aws_cloudfront_origin_access_identity.main](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudfront_origin_access_identity) | resource |
 | [time_static.last_update](https://registry.terraform.io/providers/hashicorp/time/latest/docs/resources/static) | resource |
@@ -32,13 +40,13 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_aliases"></a> [aliases](#input\_aliases) | A list of CNAME aliases (alternate domain names), if any, for this distribution. | `list(string)` | `[]` | no |
 | <a name="input_comment"></a> [comment](#input\_comment) | Any comments you want to include about the distribution. | `string` | `null` | no |
 | <a name="input_custom_error_response"></a> [custom\_error\_response](#input\_custom\_error\_response) | A custom error response element (multiples allowed). | <pre>list(object({<br/>    error_caching_min_ttl = number<br/>    error_code            = number<br/>    response_code         = number<br/>    response_page_path    = string<br/>  }))</pre> | `[]` | no |
 | <a name="input_customer"></a> [customer](#input\_customer) | Customer for the current deployment | `string` | `""` | no |
 | <a name="input_default_cache_behavior"></a> [default\_cache\_behavior](#input\_default\_cache\_behavior) | A default cache behavior element (required). | `any` | <pre>{<br/>  "allowed_methods": [<br/>    "GET",<br/>    "HEAD",<br/>    "OPTIONS"<br/>  ],<br/>  "cached_methods": [<br/>    "GET",<br/>    "HEAD",<br/>    "OPTIONS"<br/>  ],<br/>  "compress": true,<br/>  "default_ttl": 3600,<br/>  "forwarded_values": {<br/>    "cookies": {<br/>      "forward": "none",<br/>      "whitelisted_names": []<br/>    },<br/>    "headers": [],<br/>    "query_string": false<br/>  },<br/>  "max_ttl": 86400,<br/>  "min_ttl": 0,<br/>  "smooth_streaming": false,<br/>  "target_origin_id": "origin",<br/>  "trusted_signers": [],<br/>  "viewer_protocol_policy": "allow-all"<br/>}</pre> | no |
-| <a name="input_default_root_object"></a> [default\_root\_object](#input\_default\_root\_object) | The object that you want CloudFront to request from your origin (for example, index.html) when a viewer requests the root URL for your distribution (http://www.example.com) instead of an object in your distribution (http://www.example.com/product-description.html). Specifying a default root object avoids exposing the contents of your distribution. | `string` | `null` | no |
+| <a name="input_default_root_object"></a> [default\_root\_object](#input\_default\_root\_object) | Object to serve when a viewer requests the root URL of the distribution, such as index.html. | `string` | `null` | no |
 | <a name="input_enabled"></a> [enabled](#input\_enabled) | Whether the distribution is enabled to accept end user requests for content. | `bool` | `true` | no |
 | <a name="input_http_version"></a> [http\_version](#input\_http\_version) | The maximum HTTP version that you want viewers to use to communicate with CloudFront. The default value for new web distributions is http2. Viewers that don't support HTTP/2 automatically use an earlier version. | `string` | `"http2"` | no |
 | <a name="input_is_ipv6_enabled"></a> [is\_ipv6\_enabled](#input\_is\_ipv6\_enabled) | Whether CloudFront responds to IPv6 DNS requests with an IPv6 address for your distribution. | `bool` | `true` | no |
@@ -58,7 +66,15 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
-| <a name="output_arn"></a> [arn](#output\_arn) | ARN of the cloudfront distribution |
-| <a name="output_domain_name"></a> [domain\_name](#output\_domain\_name) | Domain name of the cloudfront distribution |
+| ---- | ----------- |
+| <a name="output_arn"></a> [arn](#output\_arn) | ARN of the CloudFront distribution |
+| <a name="output_domain_name"></a> [domain\_name](#output\_domain\_name) | Domain name of the CloudFront distribution |
+
+<!-- textlint-enable terminology -->
+<!-- markdownlint-enable MD060 -->
+
+<!-- prettier-ignore-end -->
+
+<!-- jscpd:ignore-end -->
+
 <!-- END_TF_DOCS -->

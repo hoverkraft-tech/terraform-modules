@@ -16,14 +16,13 @@ variable "tags" {
   default     = {}
 }
 
-# bellow are specific modules variables
 variable "cloud_project_id" {
-  description = "The OVH public cloud project id"
+  description = "The OVH public cloud project ID"
   type        = string
 }
 
 variable "kube_id" {
-  description = "The kube controlplane id"
+  description = "The kube controlplane ID"
   type        = string
 }
 

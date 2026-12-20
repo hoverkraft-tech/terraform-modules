@@ -1,3 +1,5 @@
+# Independent modules declare the same name, customer and tags inputs.
+# jscpd:ignore-start
 variable "name" {
   description = "Name to be used on all the resources as identifier"
   type        = string
@@ -14,10 +16,10 @@ variable "tags" {
   type        = map(any)
   default     = {}
 }
+# jscpd:ignore-end
 
-# bellow are specific modules variables
 variable "region" {
-  description = "Region to use for the instance"
+  description = "Region of the security group"
   type        = string
 }
 
