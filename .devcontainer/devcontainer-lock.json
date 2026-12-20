@@ -1,0 +1,29 @@
+{
+	"features": {
+		"ghcr.io/devcontainers/features/common-utils:2": {
+			"version": "2.7.2",
+			"resolved": "ghcr.io/devcontainers/features/common-utils@sha256:08e5a6ad4b672301c2010944217aeea4f428a87f4349d9bbf8bc97211238674b",
+			"integrity": "sha256:08e5a6ad4b672301c2010944217aeea4f428a87f4349d9bbf8bc97211238674b"
+		},
+		"ghcr.io/devcontainers/features/docker-in-docker:4": {
+			"version": "4.1.4",
+			"resolved": "ghcr.io/devcontainers/features/docker-in-docker@sha256:c3202a8024b7ccf5248b65c5574b5217149c77a1bec458e463ddb832a55362eb",
+			"integrity": "sha256:c3202a8024b7ccf5248b65c5574b5217149c77a1bec458e463ddb832a55362eb"
+		},
+		"ghcr.io/devcontainers/features/github-cli:1": {
+			"version": "1.1.3",
+			"resolved": "ghcr.io/devcontainers/features/github-cli@sha256:bd7ab48a832228f633239277552c30b353867fef2e5b037e064b4e64f0b843f2",
+			"integrity": "sha256:bd7ab48a832228f633239277552c30b353867fef2e5b037e064b4e64f0b843f2"
+		},
+		"ghcr.io/devcontainers/features/python:1": {
+			"version": "1.8.2",
+			"resolved": "ghcr.io/devcontainers/features/python@sha256:3ef2d12f8b479739b5975db7029250302b9b695c31103b8d409978fa27e9fbb5",
+			"integrity": "sha256:3ef2d12f8b479739b5975db7029250302b9b695c31103b8d409978fa27e9fbb5"
+		},
+		"ghcr.io/hoverkraft-tech/devcontainers/asdf:1": {
+			"version": "1.0.0",
+			"resolved": "ghcr.io/hoverkraft-tech/devcontainers/asdf@sha256:374670182ead1c1e5a0c823493a2fd1c729fcd96945854f8d084ca7a6df14516",
+			"integrity": "sha256:374670182ead1c1e5a0c823493a2fd1c729fcd96945854f8d084ca7a6df14516"
+		}
+	}
+}

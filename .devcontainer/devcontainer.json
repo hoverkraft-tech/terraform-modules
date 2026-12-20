@@ -1,0 +1,38 @@
+{
+	"name": "hoverkraft-tech/terraform-modules",
+	"image": "mcr.microsoft.com/devcontainers/base:debian@sha256:41ff7ce12ec45f2704f27a6e091831186ad922ec8112e6339425bfefdf5a70f9",
+	"features": {
+		"ghcr.io/devcontainers/features/common-utils:2": {
+			"configureZshAsDefaultShell": true
+		},
+		"ghcr.io/devcontainers/features/docker-in-docker:4": {
+			"moby": false
+		},
+		"ghcr.io/devcontainers/features/github-cli:1": {},
+		"ghcr.io/devcontainers/features/python:1": {
+			"version": "3.13",
+			"installTools": false
+		},
+		"ghcr.io/hoverkraft-tech/devcontainers/asdf:1": {
+			"asdf_version": "v0.20.2"
+		}
+	},
+	"remoteUser": "vscode",
+	"remoteEnv": {
+		"PATH": "/home/vscode/.asdf/shims:${containerEnv:PATH}"
+	},
+	"init": true,
+	"postCreateCommand": "make setup",
+	"waitFor": "postCreateCommand",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"eamodio.gitlens",
+				"github.vscode-github-actions",
+				"ms-vscode.makefile-tools",
+				"redhat.vscode-yaml",
+				"hashicorp.terraform"
+			]
+		}
+	}
+}
