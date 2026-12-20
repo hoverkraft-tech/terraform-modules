@@ -44,7 +44,7 @@ variable "handler" {
 variable "runtime" {
   description = "The runtime environment for the Lambda function"
   type        = string
-  default     = "python3.8"
+  default     = "python3.13"
 }
 
 variable "memory_size" {

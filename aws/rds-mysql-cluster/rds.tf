@@ -70,11 +70,11 @@ resource "aws_rds_cluster" "cluster" {
   }
 
   dynamic "serverlessv2_scaling_configuration" {
-    for_each = var.serverlessv2_scaling_configuration != null ? [var.serverlessv2_scaling_configuration] : []
+    for_each = var.serverlessv2_scaling_configuration[*]
 
     content {
-      min_capacity = lookup(serverlessv2_scaling_configuration.value, "min_capacity", null)
-      max_capacity = lookup(serverlessv2_scaling_configuration.value, "max_capacity", null)
+      min_capacity = serverlessv2_scaling_configuration.value.min_capacity
+      max_capacity = serverlessv2_scaling_configuration.value.max_capacity
     }
   }
 
