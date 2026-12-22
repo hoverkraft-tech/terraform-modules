@@ -27,7 +27,7 @@ jobs:
 
   docs:
     needs: ci
-    uses: hoverkraft-tech/ci-github-iac/.github/workflows/terraform-docs.yml@1d2a3a8c1c413a8a8719c2ba3f136bd065c46e70 # 2.0.0
+    uses: hoverkraft-tech/ci-github-iac/.github/workflows/terraform-docs.yml@33d6775c34d91454c813e77cfd0e6ef14bda6b67 # 2.0.2
     permissions:
       contents: read
     with:
