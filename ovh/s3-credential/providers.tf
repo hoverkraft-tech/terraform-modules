@@ -12,7 +12,7 @@ terraform {
     }
     ovh = {
       source  = "ovh/ovh"
-      version = "~> 0.24.0"
+      version = "~> 2.27.0"
     }
     openstack = {
       source  = "terraform-provider-openstack/openstack"
