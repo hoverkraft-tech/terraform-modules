@@ -10,7 +10,7 @@ terraform {
     }
     openstack = {
       source  = "terraform-provider-openstack/openstack"
-      version = "~> 1.49.0"
+      version = "~> 3.6.0"
     }
     time = {
       source  = "hashicorp/time",
